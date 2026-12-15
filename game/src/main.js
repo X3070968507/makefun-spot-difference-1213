@@ -51,12 +51,15 @@ function markAt(side, u, v) {
       state.found.add(id);
       state.streak += 1;
       const gained = FIND_POINTS + (state.streak - 1) * 25;
+      const timeBonus = !shotMode && state.streak >= 3 ? 2 : 0;
+      if (timeBonus) state.timeLeft += timeBonus;
       state.score += gained;
       state.pulses.push({ id, at: performance.now() });
       if (state.hintId === id) state.hintId = null;
       playFind(state.streak);
       const left = remaining().length;
-      say(left ? `Found ${d.label}! +${gained} · ${left} to go` : `Found ${d.label}! +${gained}`, 2000);
+      const bonusText = timeBonus ? ` · streak bonus +${timeBonus}s` : "";
+      say(left ? `Found ${d.label}! +${gained}${bonusText} · ${left} to go` : `Found ${d.label}! +${gained}${bonusText}`, 2000);
       if (!left) finishLevel(true);
       return;
     }
